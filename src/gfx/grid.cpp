@@ -502,6 +502,7 @@ static int gridGlyphFor(struct menu_list *m)
         case NES_MODE:
         case SNES_MODE:
         case GENESIS_MODE:
+        case GB_MODE:
             return GRID_GLYPH_APPS;
         case HDD_MODE:
             return GRID_GLYPH_HDD;

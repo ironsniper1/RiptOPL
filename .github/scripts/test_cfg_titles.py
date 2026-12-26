@@ -22,8 +22,8 @@ harness = r'''
 #include <string>
 #include <errno.h>
 #include <new>
-enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, MODE_COUNT };
-static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
+enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, GB_MODE, MODE_COUNT };
+static inline int isRomMode(int mode) { return mode >= NES_MODE && mode <= GB_MODE; }
 #define GAME_FORMAT_FOLDER 9
 
 struct config_set_t { const char *title; int present; bool missing; bool readMissing() const { return missing; } };

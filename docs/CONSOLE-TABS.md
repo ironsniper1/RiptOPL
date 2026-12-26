@@ -1,6 +1,7 @@
-# NES, SNES and Genesis tabs
+# NES, SNES, Genesis and GameBoy tabs
 
-This fork lists NES, SNES and Sega Genesis (Mega Drive) games in tabs of their own and starts them in an emulator. The emulators
+This fork lists NES, SNES, Sega Genesis (Mega Drive) and Game Boy games in tabs of their own and starts them in an emulator. Game Boy
+and Game Boy Color games share the GameBoy tab. The emulators
 are separate programs from [PS2-Emulator-RiptOPL](https://github.com/ironsniper1/PS2-Emulator-RiptOPL); this repository only has RiptOPL.
 
 Tested in PCSX2 only, not yet on a real PS2.
@@ -15,9 +16,12 @@ Tested in PCSX2 only, not yet on a real PS2.
   SNES/Other Game.sfc            or .smc
   GENESIS/genesis.elf            the Genesis emulator
   GENESIS/Third Game.md          or .gen, .smd, .bin
+  GB/gb.elf                      the Game Boy emulator
+  GB/Fourth Game.gb              or .gbc
   ART/Some Game_COV.png          optional covers
   ART/Other Game.sfc_COV.png
   ART/Third Game.md_COV.png
+  ART/Fourth Game.gb_COV.png
 ```
 
 - The games of every started drive are gathered into one list per console. A tab without games is hidden.
@@ -32,6 +36,7 @@ Tested in PCSX2 only, not yet on a real PS2.
 | NES | `<name>_COV.png` | Portrait, 256 x 360 |
 | SNES | `<name>.sfc_COV.png`, with the game file's own ending | Square, 256 x 256, with clear space around a wide box |
 | Genesis | `<name>.md_COV.png`, with the game file's own ending | Portrait, 256 x 360 |
+| GameBoy | `<name>.gb_COV.png`, with the game file's own ending | Square, 256 x 256 |
 
 The limit is 1024 pixels a side and 3 MB. The [release zip](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases/latest) has a Windows script that downloads them.
 
@@ -59,7 +64,7 @@ The emulators are built from [their own repository](https://github.com/ironsnipe
 
 ## How it works
 
-`src/sources/romsupport.cpp` and `include/romsupport.h` hold the three pages. They read the folders through the drives RiptOPL has already
+`src/sources/romsupport.cpp` and `include/romsupport.h` hold the four pages. They read the folders through the drives RiptOPL has already
 started, and take covers from the drive a game is on. A game is started as:
 
 ```

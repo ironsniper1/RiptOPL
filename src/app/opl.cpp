@@ -623,7 +623,7 @@ void initAllSupport(int force_reinit)
 #endif
     initSupport(appGetObject(0), APP_MODE, force_reinit);
     initSupport(favGetObject(0), FAV_MODE, force_reinit);
-    for (int mode = NES_MODE; mode <= GENESIS_MODE; mode++) {
+    for (int mode = NES_MODE; mode <= GB_MODE; mode++) {
         initSupport(romGetObject(mode, 0), mode, force_reinit);
         list_support[mode].menuItem.visible = romGameCount(mode) > 0; // initSupport shows every page it starts
     }
@@ -1005,7 +1005,7 @@ void menuDeferredUpdate(void *data)
         if (curMode != APP_MODE && curMode != FAV_MODE && !isRomMode(curMode) && !viewFlip && !ps1RetryOnly) {
             gShouldAppsUpdate = 1;
             // The console pages are gathered from the same devices.
-            for (int romMode = NES_MODE; romMode <= GENESIS_MODE; romMode++) {
+            for (int romMode = NES_MODE; romMode <= GB_MODE; romMode++) {
                 opl_io_module_t *romMod = &list_support[romMode];
                 libViewMarkDirty(romMode);
                 if (romMod->support != NULL && romMod->support->enabled)

@@ -209,9 +209,9 @@ run('auto_vmc_launch', r'''
 #include <cstring>
 #include <initializer_list>
 #include "include/raii.h"
-enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,NES_MODE=16,SNES_MODE,GENESIS_MODE,IO_MENU_UPDATE_DEFFERED};
+enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,NES_MODE=16,SNES_MODE,GENESIS_MODE,GB_MODE,IO_MENU_UPDATE_DEFFERED};
 enum {IO_ERR_IO_BLOCKED=-5,IO_OK=0};
-static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
+static inline int isRomMode(int mode) { return mode >= NES_MODE && mode <= GB_MODE; }
 #define LOG(...) ((void)0)
 @STARTUP_LIMIT@
 static int gAutoCreateVmc=1;

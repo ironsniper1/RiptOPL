@@ -3296,3 +3296,9 @@ gui_strings:
 - comment: Shown with the missing file's path.
   label: GENESIS_ELF_MISSING
   string: "The Genesis emulator is missing. Copy genesis.elf into the GENESIS folder of this device."
+- comment: Page title, the console's name.
+  label: GB
+  string: GameBoy
+- comment: Shown with the missing file's path.
+  label: GB_ELF_MISSING
+  string: "The Game Boy emulator is missing. Copy gb.elf into the GB folder of this device."

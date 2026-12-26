@@ -1,14 +1,16 @@
-# RiptOPL with NES, SNES and Genesis tabs
+# RiptOPL with NES, SNES, Genesis and GameBoy tabs
 
-A fork of [NathanNeurotic's RiptOPL](https://github.com/NathanNeurotic/RiptOPL) for the PlayStation 2. It adds a tab for **NES**, **SNES** and
-**Sega Genesis (Mega Drive)** games, with box art. Pick a game, and its emulator starts with it. Everything else is RiptOPL as it was.
+A fork of [NathanNeurotic's RiptOPL](https://github.com/NathanNeurotic/RiptOPL) for the PlayStation 2. It adds a tab for **NES**, **SNES**,
+**Sega Genesis (Mega Drive)** and **Game Boy / Game Boy Color** games, with box art. Pick a game, and its emulator starts with it. Everything else is RiptOPL as it was.
 
-| NES | SNES | Genesis |
-| --- | --- | --- |
-| ![The NES tab, showing a demo game](docs/assets/ui/nes-tab.png) | ![The SNES tab, showing a demo game](docs/assets/ui/snes-tab.png) | ![The Genesis tab, showing a demo game](docs/assets/ui/genesis-tab.png) |
+| NES | SNES |
+| --- | --- |
+| ![The NES tab, showing a demo game](docs/assets/ui/nes-tab.png) | ![The SNES tab, showing a demo game](docs/assets/ui/snes-tab.png) |
+| **Genesis** | **GameBoy** |
+| ![The Genesis tab, showing a demo game](docs/assets/ui/genesis-tab.png) | ![The GameBoy tab, showing a demo game](docs/assets/ui/gameboy-tab.png) |
 
 > [!IMPORTANT]
-> - **This fork has no downloads of its own.** Get a ready-to-use build with the tabs and the three emulators from
+> - **This fork has no downloads of its own.** Get a ready-to-use build with the tabs and the four emulators from
 >   [PS2-Emulator-RiptOPL](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases/latest). It can be based on an older RiptOPL than the source here.
 > - **To update, download a newer build from there.** The original RiptOPL's downloads do not have these tabs.
 > - The tabs have been tested in PCSX2 only, not yet on a real PS2. Report problems with them
@@ -24,8 +26,8 @@ A fork of [NathanNeurotic's RiptOPL](https://github.com/NathanNeurotic/RiptOPL) 
 
 ### Setting it up
 
-1. Download the zip from [PS2-Emulator-RiptOPL](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases/latest) and copy its `NES`, `SNES` and `GENESIS`
-   folders to the root of your drive. Each one holds its emulator, which has to stay there.
+1. Download the zip from [PS2-Emulator-RiptOPL](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases/latest) and copy its `NES`, `SNES`, `GENESIS`
+   and `GB` folders to the root of your drive. Each one holds its emulator, which has to stay there.
 2. Put your unzipped games directly in those folders:
 
    | Folder | Emulator | Games |
@@ -33,6 +35,7 @@ A fork of [NathanNeurotic's RiptOPL](https://github.com/NathanNeurotic/RiptOPL) 
    | `NES` | `nes.elf` | `.nes` |
    | `SNES` | `snes.elf` | `.sfc`, `.smc` |
    | `GENESIS` | `genesis.elf` | `.md`, `.gen`, `.smd`, `.bin` |
+   | `GB` | `gb.elf` | `.gb`, `.gbc` |
 
 3. Start `riptopl-packed.elf` from the zip, or [your own build](docs/CONSOLE-TABS.md#building), and turn on your drive under
    **Settings → Devices → Start modes**.

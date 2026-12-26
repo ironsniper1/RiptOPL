@@ -1842,7 +1842,7 @@ enum { ART_PS2 = 0,
        ART_PS1,
        ART_APP,
        ART_NES, // NES and Genesis: a portrait box like a PS2 case, without the logo band that Cover Shape trims
-       ART_SNES }; // most boxes are wider than high: drawn in the square app box
+       ART_SNES }; // SNES boxes are mostly wider than high and Game Boy ones square: drawn in the square app box
 static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
 {
     if (item == NULL || item->item.isFolder)
@@ -1851,7 +1851,7 @@ static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
     if (menuList == NULL)
         return -1;
     if (isRomMode(menuList->mode))
-        return menuList->mode == SNES_MODE ? ART_SNES : ART_NES;
+        return menuList->mode == NES_MODE || menuList->mode == GENESIS_MODE ? ART_NES : ART_SNES;
     // Favourites also consults the record's SOURCE device: an app favourite stored before the ELF
     // shelf existed still resolves to the apps box, exactly as it did when this hook was apps-only.
     int rowView = libListRowView(menuList, item->item.id);

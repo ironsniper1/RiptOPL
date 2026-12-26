@@ -5,8 +5,8 @@
 
 // The console pages. NES: every NES/*.nes on every started device, run by NES/nes.elf from the same device. SNES: the
 // same with SNES/*.sfc, *.smc and SNES/snes.elf. Genesis (Mega Drive): GENESIS/*.md, *.gen, *.smd, *.bin and
-// GENESIS/genesis.elf. A page is registered but hidden while there are no games for it, so it
-// appears and disappears with them.
+// GENESIS/genesis.elf. GameBoy: GB/*.gb and *.gbc (Color games) and GB/gb.elf.
+// A page is registered but hidden while there are no games for it, so it appears and disappears with them.
 
 constexpr int ROM_NAME_MAX = 160; // longest file name listed, without its extension: the launch arguments share 256 bytes
 

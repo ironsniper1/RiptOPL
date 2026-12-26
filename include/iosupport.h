@@ -27,12 +27,13 @@ enum IO_MODES {
     NES_MODE,     // NES/*.nes from every device (romsupport.h); appended for the same reason
     SNES_MODE,    // SNES/*.sfc and *.smc, likewise
     GENESIS_MODE, // GENESIS/*.md, *.gen, *.smd and *.bin, likewise
+    GB_MODE,      // GB/*.gb and *.gbc, likewise; the last of the console pages
 
     MODE_COUNT
 };
 
 // A console page, gathered from the other devices
-static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
+static inline int isRomMode(int mode) { return mode >= NES_MODE && mode <= GB_MODE; }
 
 typedef struct
 {

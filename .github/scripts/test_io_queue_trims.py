@@ -229,8 +229,9 @@ DEFERRED_HARNESS = r'''
 #define NES_MODE 12
 #define SNES_MODE 13
 #define GENESIS_MODE 14
-#define MODE_COUNT 15
-static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
+#define GB_MODE 15
+#define MODE_COUNT 16
+static inline int isRomMode(int mode) { return mode >= NES_MODE && mode <= GB_MODE; }
 #define BDM_MODE 2
 #define BDM_MODE_LAST 9
 

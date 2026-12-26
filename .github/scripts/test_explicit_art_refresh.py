@@ -11,8 +11,8 @@ function = source[start:end]
 
 harness = r'''
 #include <cassert>
-enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE, NES_MODE, SNES_MODE, GENESIS_MODE };
-static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
+enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, GB_MODE };
+static inline int isRomMode(int mode) { return mode >= NES_MODE && mode <= GB_MODE; }
 enum { LIB_VIEW_PS1, LIB_VIEW_PS2, LIB_VIEW_MIXED };
 enum { IO_MENU_UPDATE_DEFFERED, SFX_CONFIRM };
 struct item_list_t { int mode, enabled; };

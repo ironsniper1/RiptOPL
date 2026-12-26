@@ -1,5 +1,5 @@
 /*
-  The NES, SNES and Genesis pages. See include/romsupport.h.
+  The NES, SNES, Genesis and GameBoy pages. See include/romsupport.h.
 
   The emulators are started the way Ember is: the I/O processor is left running, so the drive stays mounted and any
   device OPL can list from can also be played from. Arguments: the game's path, "-k" (keep the I/O processor)
@@ -32,6 +32,7 @@ static RomSource *romInstance(int mode)
         {NES_MODE, "NES", "nes.elf", {".nes", NULL}, ".sav", "NES", _STR_NES, _STR_NES_ELF_MISSING, false},
         {SNES_MODE, "SNES", "snes.elf", {".sfc", ".smc"}, ".srm", "SNES", _STR_SNES, _STR_SNES_ELF_MISSING, true},
         {GENESIS_MODE, "GENESIS", "genesis.elf", {".md", ".gen", ".smd", ".bin"}, ".srm", "Genesis", _STR_GENESIS, _STR_GENESIS_ELF_MISSING, true},
+        {GB_MODE, "GB", "gb.elf", {".gb", ".gbc"}, ".sav", "GameBoy", _STR_GB, _STR_GB_ELF_MISSING, true},
     };
     constexpr int COUNT = sizeof(consoles) / sizeof(consoles[0]);
     alignas(RomSource) static unsigned char storage[COUNT][sizeof(RomSource)];
@@ -56,7 +57,8 @@ int romIsReadOnly(int mode, int id) { return romInstance(mode)->isReadOnly(id); 
 
 // Rescans follow the other devices' (menuDeferredUpdate marks these pages dirty), so there is no refresh delay of its own.
 RomSource::RomSource(const rom_console_t *console)
-    : GameSource(console->mode, -1, MODE_FLAG_NO_COMPAT | MODE_FLAG_NO_UPDATE, MENU_MIN_INACTIVE_FRAMES, MENU_UPD_DELAY_NOUPDATE, GameSource::OMIT_PREFIX | GameSource::OMIT_GAME | GameSource::OMIT_CHECK_VMC | GameSource::CAP_ROW_VIEW), console_(console)
+    : GameSource(console->mode, -1, MODE_FLAG_NO_COMPAT | MODE_FLAG_NO_UPDATE, MENU_MIN_INACTIVE_FRAMES, MENU_UPD_DELAY_NOUPDATE, GameSource::OMIT_PREFIX | GameSource::OMIT_GAME | GameSource::OMIT_CHECK_VMC | GameSource::CAP_ROW_VIEW)
+    , console_(console)
 {
 }
 
