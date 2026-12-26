@@ -1,4 +1,52 @@
-# RiptOPL
+# RiptOPL with NES, SNES and Genesis tabs
+
+A fork of [NathanNeurotic's RiptOPL](https://github.com/NathanNeurotic/RiptOPL) for the PlayStation 2. It adds a tab for **NES**, **SNES** and
+**Sega Genesis (Mega Drive)** games, with box art. Pick a game, and its emulator starts with it. Everything else is RiptOPL as it was.
+
+| NES | SNES | Genesis |
+| --- | --- | --- |
+| ![The NES tab, showing a demo game](docs/assets/ui/nes-tab.png) | ![The SNES tab, showing a demo game](docs/assets/ui/snes-tab.png) | ![The Genesis tab, showing a demo game](docs/assets/ui/genesis-tab.png) |
+
+> [!IMPORTANT]
+> - **This fork has no downloads of its own.** Get a ready-to-use build with the tabs and the three emulators from
+>   [PS2-Emulator-RiptOPL](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases/latest). It can be based on an older RiptOPL than the source here.
+> - **To update, download a newer build from there.** The original RiptOPL's downloads do not have these tabs.
+> - The tabs have been tested in PCSX2 only, not yet on a real PS2. Report problems with them
+>   [here](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/issues), not to the original project.
+
+**No games, covers or BIOS files are included.** Use games you have the right to use.
+
+### What this fork adds
+
+- One tab per console, listing the games from all your started drives. A tab only shows when there is a game for it.
+- Box art in the list and in the larger cover views
+- Leaving a game brings you back to RiptOPL
+
+### Setting it up
+
+1. Download the zip from [PS2-Emulator-RiptOPL](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases/latest) and copy its `NES`, `SNES` and `GENESIS`
+   folders to the root of your drive. Each one holds its emulator, which has to stay there.
+2. Put your unzipped games directly in those folders:
+
+   | Folder | Emulator | Games |
+   | --- | --- | --- |
+   | `NES` | `nes.elf` | `.nes` |
+   | `SNES` | `snes.elf` | `.sfc`, `.smc` |
+   | `GENESIS` | `genesis.elf` | `.md`, `.gen`, `.smd`, `.bin` |
+
+3. Start `riptopl-packed.elf` from the zip, or [your own build](docs/CONSOLE-TABS.md#building), and turn on your drive under
+   **Settings → Devices → Start modes**.
+
+Covers, limits, building and how it works are in the **[console tabs guide](docs/CONSOLE-TABS.md)**. Controls, saves and which games
+work are in the [emulators' README](https://github.com/ironsniper1/PS2-Emulator-RiptOPL#readme).
+
+---
+
+# The original RiptOPL README
+
+> [!NOTE]
+> Everything from here on is RiptOPL's own documentation, by its authors. Its downloads, badges, website and issue tracker belong to the
+> [original project](https://github.com/NathanNeurotic/RiptOPL), and **its downloads do not have the console tabs**.
 
 [![Latest Stable](https://img.shields.io/badge/Latest%20Stable-176449?style=for-the-badge)](https://github.com/NathanNeurotic/RiptOPL/releases/latest) [![Latest Rolling](https://img.shields.io/badge/Latest%20Rolling-395362?style=for-the-badge)](https://github.com/NathanNeurotic/RiptOPL/releases/tag/rolling) [![RiptOPLite picker](https://img.shields.io/badge/RiptOPLite%20picker-20598a?style=for-the-badge)](https://nathanneurotic.github.io/RiptOPL/releases.html#riptoplite) [![RetroAchievements Rolling](https://img.shields.io/badge/RetroAchievements%20Rolling-783d70?style=for-the-badge)](https://github.com/NathanNeurotic/RiptOPL/releases/tag/rolling-ra) [![Language Packs](https://img.shields.io/badge/Language%20Packs-986321?style=for-the-badge)](https://github.com/NathanNeurotic/RiptOPL/releases/download/v1.0.8/RIPTOPL-LANGS-v1.0.8-4933.zip)
 
@@ -147,6 +195,8 @@ See [interface captures and artwork credits](docs/UI-CAPTURES.md) and the [contr
 **Stable** builds are releases with a version number. **Rolling** builds follow every change merged into this repository.
 Compare full kits and standalone loaders in the [download table](https://nathanneurotic.github.io/RiptOPL/releases.html#channels);
 what each package holds is in [release channels and packaging](ROLLING_RELEASE.md).
+
+**In this fork:** the builds with the console tabs do not have the updater below. If you make one that does, with `tools/build_edition.py`, it installs the original RiptOPL, without the tabs.
 
 **Updating:** **Check for Updates** in the menu downloads and verifies the newest build of the edition and format
 you are running, packed or unpacked, and writes its build number to `version.txt` beside the ELF. It also works for an
