@@ -226,7 +226,11 @@ DEFERRED_HARNESS = r'''
 #define IO_MENU_UPDATE_DEFFERED 2
 #define APP_MODE 10
 #define FAV_MODE 11
-#define MODE_COUNT 12
+#define NES_MODE 12
+#define SNES_MODE 13
+#define GENESIS_MODE 14
+#define MODE_COUNT 15
+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
 #define BDM_MODE 2
 #define BDM_MODE_LAST 9
 
@@ -243,6 +247,7 @@ static int needs, pendingView, appsQueued, favLoads, rebuilds;
 static int needsUpdate(item_list_t *l) { (void)l; return needs; }
 static void updateMenuFromGameList(opl_io_module_t *m) { (void)m; rebuilds++; pendingView = 0; }
 static int libViewPending(int mode) { (void)mode; return pendingView; }
+static void libViewMarkDirty(int mode) { (void)mode; }
 static int ps1RetryPass; /* the BDM pass that just ran was only the PS1 retry */
 static int bdmLastPassWasPs1Retry(const item_list_t *l) { (void)l; return ps1RetryPass; }
 static int ioPutRequestUnlessWaiting(int type, void *data) { if (type == IO_MENU_UPDATE_DEFFERED && data == &list_support[APP_MODE].support->mode) appsQueued++; return 0; }

@@ -3278,3 +3278,21 @@ gui_strings:
   string: Ember GameID to MMCE
 - label: HINT_EMBER_MMCE_GAMEID
   string: "Ember games also send their GameID to the MMCE cards chosen under Send GameID on Launch, which then switch to that game's memory card. Not needed while Ember saves to its own card files."
+- comment: Page title, the console's name.
+  label: NES
+  string: NES
+- comment: Shown with the missing file's path.
+  label: NES_ELF_MISSING
+  string: "The NES emulator is missing. Copy nes.elf into the NES folder of this device."
+- comment: Page title, the console's name.
+  label: SNES
+  string: SNES
+- comment: Shown with the missing file's path.
+  label: SNES_ELF_MISSING
+  string: "The SNES emulator is missing. Copy snes.elf into the SNES folder of this device."
+- comment: Page title, the console's name (Mega Drive outside North America).
+  label: GENESIS
+  string: Genesis
+- comment: Shown with the missing file's path.
+  label: GENESIS_ELF_MISSING
+  string: "The Genesis emulator is missing. Copy genesis.elf into the GENESIS folder of this device."

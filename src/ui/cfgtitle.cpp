@@ -482,7 +482,7 @@ int CfgTitles::prefill(item_list_t *support, int count, bool retainOtherViews, u
 
     if (support != NULL)
         cancel(support->mode);
-    if (!gCfgTitlesInLists || support == NULL || support->mode == APP_MODE) {
+    if (!gCfgTitlesInLists || support == NULL || support->mode == APP_MODE || isRomMode(support->mode)) {
         slot = findSlot(support);
         if (slot != NULL)
             clearMemo(slot);

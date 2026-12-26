@@ -377,7 +377,7 @@ static int hiddenRowSource(item_list_t *support, int id, item_list_t **source, i
         p1 = rec->kind == FAV_KIND_VCD || rec->kind == FAV_KIND_CUE;
         n = rec->text;
     } else {
-        if (support->mode == APP_MODE || support->mode == HTTP_MODE)
+        if (support->mode == APP_MODE || support->mode == HTTP_MODE || isRomMode(support->mode))
             return 0;
         GameSource *gs = gsOf(support);
         if (folderModeSupported(support->mode) && gs->hasGame()) {
@@ -770,7 +770,7 @@ static void menuDeleteGame(submenu_list_t **submenu)
     if (support) {
         if (gsOf(support)->hasDelete()) {
             if (menuCheckParentalLock() == 0) {
-                if (support->mode != APP_MODE && menuDeleteEverything(submenu, &row))
+                if (support->mode != APP_MODE && !isRomMode(support->mode) && menuDeleteEverything(submenu, &row))
                     return;
                 if (guiMsgBox(_l(_STR_DELETE_WARNING), 1, NULL)) {
                     menuCloseItemMenu(submenu);
@@ -1997,7 +1997,7 @@ static int menuDevicePageRank(const menu_item_t *item)
         return 2;
     if (support->mode == ETH_MODE || support->mode == UDPFS_MODE || support->mode == HTTP_MODE)
         return 3;
-    if (support->mode == APP_MODE)
+    if (support->mode == APP_MODE || isRomMode(support->mode))
         return 4;
     if (support->mode == FAV_MODE)
         return 5;

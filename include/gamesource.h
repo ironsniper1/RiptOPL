@@ -63,6 +63,8 @@ public:
     virtual void launchCue(item_list_t *itemList, const char *cueName, config_set_t *configSet);
     virtual int rowView(item_list_t *itemList, int id);
     virtual int sourceId(item_list_t *itemList, int id);
+    // For a page gathered from other devices: the page whose storage holds this row's art, or -1.
+    virtual int rowArtMode(const char *) { return -1; }
     virtual int saveCueSettings(item_list_t *itemList, int id, const char *name, config_set_t *configSet);
     // A PS1 row's own folder, which holds its dedicated VMCs, for the 3D save icon: 1 with directory
     // set, *ember = 1 for an Ember row, and partition = the APA partition to mount on pfs1: first

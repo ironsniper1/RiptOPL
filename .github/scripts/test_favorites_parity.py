@@ -78,6 +78,8 @@ menu = read("src/ui/menuitems.cpp")
 run("fav_action", r'''
 #include <cassert>
 #include <vector>
+enum { NES_MODE = 16, SNES_MODE, GENESIS_MODE };
+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
 enum { FAV_MODE = 5, FAV_KIND_VCD = 1, FAV_KIND_CUE = 2, SFX_CONFIRM = 10, IO_CUSTOM_SIMPLEACTION = 11 };
 enum { _STR_FAV_REMOVE_FAILED, _STR_FAV_REMOVED, _STR_FAV_SAVING, _STR_FAV_SAVE_FAILED, _STR_FAV_SAVED };
 struct item_list_t { int mode; };

@@ -180,8 +180,9 @@ run('smb_refresh', r'''
 #include <ctime>
 #include <cstddef>
 enum { NET_PROTO_OFF, NET_PROTO_SMB, NET_PROTO_UDPFS, NET_PROTO_UDPFSBD, NET_PROTO_UDPBD, NET_PROTO_HTTP, NET_PROTO_NFS,
-       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
+       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
        IO_CUSTOM_SIMPLEACTION, IO_MENU_UPDATE_DEFFERED, IO_OK = 0, SMB_DEVCTL_ECHO = 20, SFX_CONFIRM };
+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
 struct base_game_info_t { int id; };
 struct item_list_t { int mode = ETH_MODE, enabled = 1, delay = 0; };
 struct menu_item { void *userdata; };

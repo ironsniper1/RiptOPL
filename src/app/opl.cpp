@@ -44,6 +44,7 @@
 #include "include/clocksync.h"
 #include "include/hddsupport.h"
 #include "include/appsupport.h"
+#include "include/romsupport.h"
 #include "include/favsupport.h"
 #include "include/gamemanage.h"   // Hide Game and Delete everything (RIPPS2)
 #include "include/folderbrowse.h" // folderDepth -- favourites suppression inside subfolders
@@ -422,7 +423,7 @@ void moduleUpdateMenuInternal(opl_io_module_t *mod, int themeChanged, int langCh
 
         menuAddHint(&mod->menuItem, _STR_REFRESH, SELECT_ICON);
 
-        if (gFAVStartMode || gAllGames)
+        if ((gFAVStartMode || gAllGames) && !isRomMode(mod->support->mode))
             menuAddHint(&mod->menuItem, _STR_FAV_HINT, R3_ICON);
 
         if (libViewRingUsable(mod->support->mode) || thmCanCycleView())
@@ -520,6 +521,8 @@ void initSupport(item_list_t *itemList, int mode, int force_reinit)
         startMode = gHDDStartMode;
     else if (mode == APP_MODE)
         startMode = gAPPStartMode;
+    else if (isRomMode(mode))
+        startMode = START_MODE_AUTO; // reads only devices that are started, and stays hidden without games
     else if (mode == FAV_MODE)
         startMode = gAllGames ? START_MODE_AUTO : gFAVStartMode; // All Games lives on this page
     else if (mode == UDPFS_MODE)
@@ -545,7 +548,7 @@ void initSupport(item_list_t *itemList, int mode, int force_reinit)
             // just the thing that returned them to the tab screen). Boot is unaffected:
             // deferredInit's default-device select queues AFTER this one and wins; multi-mode
             // enables land on the last registered tab.
-            if (!menuHasRegisteredItems()) {
+            if (!isRomMode(mode) && !menuHasRegisteredItems()) { // never land on a hidden console page
                 struct gui_update_t *sel = guiOpCreate(GUI_OP_SELECT_MENU);
                 if (sel) {
                     sel->menu.menu = &mod->menuItem;
@@ -620,6 +623,10 @@ void initAllSupport(int force_reinit)
 #endif
     initSupport(appGetObject(0), APP_MODE, force_reinit);
     initSupport(favGetObject(0), FAV_MODE, force_reinit);
+    for (int mode = NES_MODE; mode <= GENESIS_MODE; mode++) {
+        initSupport(romGetObject(mode, 0), mode, force_reinit);
+        list_support[mode].menuItem.visible = romGameCount(mode) > 0; // initSupport shows every page it starts
+    }
     if (gBootInProgress)
         diagLog("boot: HDD, apps and favourites start stage done (enabled drivers may still be loading in the background)");
 
@@ -995,8 +1002,15 @@ void menuDeferredUpdate(void *data)
         // A BDM PS1 retry pass (only the PS1 folders re-read) cannot change APPS either. Without this,
         // each retry -- up to BDM_PS1_SCAN_RETRY_MAX per device -- re-walked every device's APPS folder.
         int ps1RetryOnly = (curMode >= BDM_MODE && curMode <= BDM_MODE_LAST && bdmLastPassWasPs1Retry(mod->support));
-        if (curMode != APP_MODE && curMode != FAV_MODE && !viewFlip && !ps1RetryOnly) {
+        if (curMode != APP_MODE && curMode != FAV_MODE && !isRomMode(curMode) && !viewFlip && !ps1RetryOnly) {
             gShouldAppsUpdate = 1;
+            // The console pages are gathered from the same devices.
+            for (int romMode = NES_MODE; romMode <= GENESIS_MODE; romMode++) {
+                opl_io_module_t *romMod = &list_support[romMode];
+                libViewMarkDirty(romMode);
+                if (romMod->support != NULL && romMod->support->enabled)
+                    ioPutRequestUnlessWaiting(IO_MENU_UPDATE_DEFFERED, &romMod->support->mode);
+            }
 
             // ...and SCHEDULE the pass that consumes that flag. Raising it is not enough: APPS has
             // updateDelay > 0, so the only thing that ever queued an APP_MODE deferred update in the
@@ -1027,7 +1041,7 @@ void menuDeferredUpdate(void *data)
         // against. Re-sync the FAV tab (cheap/idempotent; skipped when FAV is disabled).
         // An L3 flip still counts: favourites resolve against a device's PS1 or PS2 list
         // (favResolveStoredId), and a flip can fill one that was never scanned.
-        if ((gFAVStartMode || gAllGames) && mod->support->mode != FAV_MODE)
+        if ((gFAVStartMode || gAllGames) && mod->support->mode != FAV_MODE && !isRomMode(mod->support->mode))
             loadFavourites();
     } else if (libViewPending(mod->support->mode)) {
         // A device can reject a scan before it consumes the view-dirty flag (for example, MMCE with

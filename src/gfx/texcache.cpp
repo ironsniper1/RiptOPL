@@ -264,6 +264,11 @@ int cacheRequestIsSIO2(item_list_t *list, const char *value)
         if (src >= 0)
             mode = src;
     }
+    if (isRomMode(mode) && value != NULL) {
+        int src = gsOf(list)->rowArtMode(value);
+        if (src >= 0)
+            mode = src;
+    }
     if (mode == APP_MODE && value != NULL) {
         int src = appGetArtMode(value);
         if (src >= 0)
@@ -302,6 +307,11 @@ static int cacheResolveArtArchive(item_list_t *list, const char *value, char *pa
             mode = src;
     }
     int appArtChosen = 0;
+    if (isRomMode(mode) && value != NULL) {
+        int src = gsOf(list)->rowArtMode(value);
+        if (src >= 0)
+            mode = src;
+    }
     if (mode == APP_MODE && value != NULL) {
         int src = appGetArtMode(value, &appArtChosen);
         if (src >= 0)

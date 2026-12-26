@@ -1837,10 +1837,12 @@ static theme_elems_t *thmFavKindFamily(theme_element_t *elem, int isApp)
     return family->first != NULL ? family : NULL;
 }
 
-// The art a row's cover is: ART_PS2, ART_PS1 or ART_APP, or -1 for a folder or no list.
+// The art a row's cover is: ART_PS2, ART_PS1, ART_APP, ART_NES or ART_SNES, or -1 for a folder or no list.
 enum { ART_PS2 = 0,
        ART_PS1,
-       ART_APP };
+       ART_APP,
+       ART_NES, // NES and Genesis: a portrait box like a PS2 case, without the logo band that Cover Shape trims
+       ART_SNES }; // most boxes are wider than high: drawn in the square app box
 static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
 {
     if (item == NULL || item->item.isFolder)
@@ -1848,6 +1850,8 @@ static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
     item_list_t *menuList = (item_list_t *)menu->item->userdata;
     if (menuList == NULL)
         return -1;
+    if (isRomMode(menuList->mode))
+        return menuList->mode == SNES_MODE ? ART_SNES : ART_NES;
     // Favourites also consults the record's SOURCE device: an app favourite stored before the ELF
     // shelf existed still resolves to the apps box, exactly as it did when this hook was apps-only.
     int rowView = libListRowView(menuList, item->item.id);
@@ -1916,6 +1920,8 @@ theme_element_t *thmGetElemForItem(struct menu_list *menu, struct submenu_list *
         shape = -1; // Cover Shape moves covers only: a disc icon, logo or screenshot keeps its row kind's element
     if (shape >= 0)
         art = shape;
+    if (art == ART_NES) // Mixed: the page draws with the PS2 family, whose box fits
+        return elem;
     if (art == ART_PS2) {
         theme_elems_t *ps2 = shape >= 0 ? thmPs2Family(elem) : NULL; // Mixed: a PS2 row keeps the page's element
         mutable_image_t *pimg = (mutable_image_t *)elem->extended;
@@ -1924,7 +1930,7 @@ theme_element_t *thmGetElemForItem(struct menu_list *menu, struct submenu_list *
         theme_element_t *ps2Elem = thmFindElemBySuffix(ps2, pimg->cache->suffix(), elem);
         return ps2Elem != NULL ? ps2Elem : elem;
     }
-    int isApp = art == ART_APP;
+    int isApp = art == ART_APP || art == ART_SNES;
 
     mutable_image_t *img = (mutable_image_t *)elem->extended;
 

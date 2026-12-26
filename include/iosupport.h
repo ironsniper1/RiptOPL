@@ -19,14 +19,20 @@ enum IO_MODES {
     ETH_MODE,
     HDD_MODE,
     APP_MODE,
-    MMCE_MODE,  // mmce0: (Slot 1)
-    FAV_MODE,   // reserved: Favourites returns with checklist item 33
-    UDPFS_MODE, // reserved (item 6); appended last so existing mode values don't shift
-    HTTP_MODE,  // games.csv catalog + byte-range ISO reads; appended for the same reason
-    MMCE_MODE1, // mmce1: (Slot 2); appended last so existing mode values don't shift
+    MMCE_MODE,    // mmce0: (Slot 1)
+    FAV_MODE,     // reserved: Favourites returns with checklist item 33
+    UDPFS_MODE,   // reserved (item 6); appended last so existing mode values don't shift
+    HTTP_MODE,    // games.csv catalog + byte-range ISO reads; appended for the same reason
+    MMCE_MODE1,   // mmce1: (Slot 2); appended last so existing mode values don't shift
+    NES_MODE,     // NES/*.nes from every device (romsupport.h); appended for the same reason
+    SNES_MODE,    // SNES/*.sfc and *.smc, likewise
+    GENESIS_MODE, // GENESIS/*.md, *.gen, *.smd and *.bin, likewise
 
     MODE_COUNT
 };
+
+// A console page, gathered from the other devices
+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
 
 typedef struct
 {

@@ -45,7 +45,8 @@ program = r'''
 #include <strings.h>
 #include <sys/stat.h>
 #include <errno.h>
-enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, MODE_COUNT };
+enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, MODE_COUNT };
+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
 enum { LIB_VIEW_ISO = 0, LIB_VIEW_PS1, LIB_VIEW_ELF, LIB_VIEW_PS1_ELF };
 enum { FAV_KIND_ISO = 0, FAV_KIND_VCD, FAV_KIND_CUE, FAV_KIND_ELF };
 enum { GAME_FORMAT_ISO = 1, GAME_FORMAT_FOLDER = 3 };
